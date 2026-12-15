@@ -1,15 +1,10 @@
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Icons } from '@/lib/icons';
+import { renderSocialIcon } from '@/components/SocialIcon';
 import { Card, CardContent } from '@/components/ui/card';
 import { getDataSource } from '@/repositories/DataSourceFactory';
 import type { Profile, SocialLink } from '@/models/Profile';
-
-const iconMap = {
-  mail: Icons.Mail,
-  linkedin: Icons.Linkedin,
-  github: Icons.Github,
-};
 
 export default function Contact() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -51,12 +46,6 @@ export default function Contact() {
     }
   };
 
-  const getIcon = (platform: string) => {
-    const key = platform.toLowerCase() as keyof typeof iconMap;
-    const Icon = iconMap[key] || Icons.ExternalLink;
-    return Icon;
-  };
-
   return (
     <div className="container mx-auto px-4 py-6 md:py-10 max-w-2xl">
       {/* Header */}
@@ -81,7 +70,7 @@ export default function Contact() {
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <FontAwesomeIcon icon={getIcon(link.icon)} className="!w-6 !h-6 text-primary" />
+                      {renderSocialIcon(link.icon, "!w-6 !h-6 text-primary", Icons.ExternalLink)}
                     </div>
 
                     <div className="flex-1 min-w-0">

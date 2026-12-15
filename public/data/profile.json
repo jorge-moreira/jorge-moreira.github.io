@@ -32,6 +32,11 @@
       "platform": "GitHub",
       "url": "https://github.com/jorge-moreira",
       "icon": "github"
+    },
+        {
+      "platform": "Credly",
+      "url": "https://credly.com/users/jorgemoreira/badges/credly",
+      "icon": "credly"
     }
   ],
   "carePriorities": [

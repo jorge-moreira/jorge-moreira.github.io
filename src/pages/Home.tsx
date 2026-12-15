@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Icons } from '@/lib/icons';
+import { renderSocialIcon } from '@/components/SocialIcon';
 import { Separator } from "@/components/ui/separator";
 import { getDataSource } from "@/repositories/DataSourceFactory";
 import type { Profile } from "@/models/Profile";
@@ -44,12 +45,6 @@ export default function Home() {
       </div>
     );
   }
-
-  const socialIcons = {
-    mail: Icons.Mail,
-    github: Icons.Github,
-    linkedin: Icons.Linkedin,
-  };
 
   return (
     <div className="min-h-screen flex items-start justify-center px-6 py-6 md:py-10">
@@ -98,10 +93,9 @@ export default function Home() {
           {/* Social Links */}
           <div className="flex flex-wrap gap-5">
             {profile.social.map((link) => {
-              // Look up the icon object from your socialIcons mapping
-              const iconData = socialIcons[link.icon as keyof typeof socialIcons];
+              const icon = renderSocialIcon(link.icon, "!h-5 !w-5");
 
-              return iconData ? (
+              return icon ? (
                 <a
                   key={link.platform}
                   href={link.url}
@@ -110,7 +104,7 @@ export default function Home() {
                   className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                   aria-label={link.platform}
                 >
-                  <FontAwesomeIcon icon={iconData} className="!h-5 !w-5" />
+                  {icon}
                 </a>
               ) : null;
             })}
